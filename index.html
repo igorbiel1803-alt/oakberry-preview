@@ -1,5 +1,235 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>OAKBERRY — Prévia</title></head>
-<body><h1>OAKBERRY — Prévia</h1><p>Arquivo inicial de publicação. A versão completa do site será enviada em seguida.</p></body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#35105f">
+<title>OAKBERRY — Açaí</title>
+<style>
+:root{
+  --purple:#35105f;--purple-2:#4a197e;--purple-3:#6b35a0;
+  --yellow:#ffd323;--paper:#f5f4f1;--ink:#211b28;--muted:#77717d;
+  --red:#ed4b50;--lilac:#b99bd7;--line:#d8d3dc;
+  --serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.site-header{height:76px;position:absolute;z-index:20;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,90px);color:#fff}
+.brand{font:italic 800 19px var(--serif);letter-spacing:-1px;white-space:nowrap}.brand:before{content:"◢";font-size:15px;margin-right:7px}
+.nav{display:flex;gap:clamp(16px,2.8vw,42px);align-items:center;font-size:11px;font-weight:700}
+.nav a{opacity:.88;transition:opacity .2s,color .2s}.nav a:hover{opacity:1;color:var(--yellow)}
+.order{background:var(--yellow);color:#28133d;border:0;border-radius:24px;padding:12px 19px;font-size:11px;font-weight:800;box-shadow:0 5px 16px #0002;transition:transform .2s,box-shadow .2s}
+.order:hover{transform:translateY(-3px);box-shadow:0 9px 22px #0003}
+.menu-toggle{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{min-height:690px;height:min(820px,100svh);position:relative;overflow:hidden;background:radial-gradient(ellipse at 49% 45%,#542183 0,#3d146d 47%,#2b0b50 100%);color:#fff;padding:125px 7vw 75px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:70px;background:var(--paper);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.hero-word{position:absolute;top:24%;left:50%;transform:translateX(-50%);font:900 clamp(78px,15vw,220px)/.8 var(--serif);letter-spacing:-.06em;white-space:nowrap;color:#f5f0fa;z-index:0}
+.hero-copy{position:relative;z-index:3;max-width:310px;margin:95px 0 0 auto;text-align:left}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.hero-copy h1{font:italic 700 clamp(26px,3vw,42px)/.98 var(--serif);margin:12px 0}
+.hero-copy p{font-size:11px;line-height:1.65;max-width:245px;color:#e1d8e9}
+.hero-variants{display:flex;gap:8px;margin:22px 0;align-items:center}
+.mini-cup{width:34px;height:47px;border-radius:5px 5px 10px 10px;background:linear-gradient(#542080 0 20%,#f0c27b 21% 48%,#5b247c 49% 78%,#f6eee4 79%);border:1px solid #ffffff70;transform:rotate(-5deg);box-shadow:0 5px 10px #16052655}
+.hero-art{z-index:2;position:relative;height:470px;display:flex;align-items:center;justify-content:center}
+.floating-fruit{position:absolute;font-size:46px;filter:drop-shadow(0 8px 8px #1b073b55);animation:float 5s ease-in-out infinite}
+.f1{top:8%;left:8%}.f2{top:23%;right:3%;animation-delay:-2s}.f3{bottom:8%;left:8%;animation-delay:-1s}
+.cup{width:190px;height:300px;position:relative;transform:rotate(-3deg);filter:drop-shadow(0 24px 20px #18072e70);z-index:2}
+.cup-lid{position:absolute;top:0;left:-5%;width:110%;height:35px;border-radius:50%;background:linear-gradient(#a94b76,#54133f);border:5px solid #381047;z-index:3}
+.cup-body{position:absolute;top:18px;left:4%;width:92%;height:275px;clip-path:polygon(0 0,100% 0,83% 100%,17% 100%);border:3px solid #401144;background:linear-gradient(180deg,#4d1b5c 0 18%,#f0c68a 18% 34%,#713052 34% 58%,#f7e6c7 58% 70%,#55205d 70%);overflow:hidden}
+.cup-body:before{content:"OAK\\A BERRY";white-space:pre;position:absolute;top:42%;left:0;width:100%;text-align:center;color:#fff;font:900 25px/.85 var(--serif);letter-spacing:-1px;text-shadow:0 2px 3px #28102d}
+.cup-body:after{content:"";position:absolute;top:9%;left:0;width:100%;height:8px;background:#b9e13c;box-shadow:0 7px 0 #3c174e}
+.fruit-top{position:absolute;top:-25px;left:5px;right:5px;height:55px;z-index:4;text-align:center;font-size:35px;letter-spacing:-9px}
+.stats{position:absolute;bottom:30px;left:7vw;right:7vw;display:flex;justify-content:space-between;align-items:center;color:#fff9;font-size:9px;z-index:4}
+.stats strong{color:#fff;font-size:18px;margin-right:4px}
+.triangle-rule{height:20px;background:repeating-conic-gradient(from 45deg at 50% 100%,#fff 0 25%,#2a2630 0 50%) 0 0/28px 28px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.section{padding:105px clamp(24px,8vw,120px);position:relative}
+.menu-section{background:var(--paper);min-height:720px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:40px}
+.kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--purple-3);font-weight:800}
+h2{font:italic 800 clamp(34px,5vw,62px)/.95 var(--serif);text-transform:uppercase;color:var(--purple);margin:10px 0 0;letter-spacing:-.035em}
+.subline{font:italic 18px var(--serif);color:#777;margin-top:8px}
+.delivery{border:0;border-radius:30px;background:var(--purple);color:white;padding:12px 19px;font-size:10px;font-weight:700}
+.filters{display:flex;gap:9px;margin:25px 0 30px;flex-wrap:wrap}
+.filter{border:1px solid #d4cbdc;border-radius:25px;background:transparent;padding:8px 15px;font-size:10px;color:#5c5363}
+.filter.active,.filter:hover{background:var(--purple-2);border-color:var(--purple-2);color:white}
+.product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.product-card{min-height:245px;padding:18px 13px 14px;border-radius:8px;color:white;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s,box-shadow .25s}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 15px 25px #2b0b5030}
+.product-card .product-cup{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:65px;height:92px;border-radius:7px 7px 15px 15px;background:linear-gradient(#5a1d61 0 22%,#e9bd7d 23% 40%,#4e1d62 41% 72%,#f1dfc4 73%);box-shadow:0 9px 14px #0003}
+.product-cup:before{content:"OAK\\A BERRY";white-space:pre;position:absolute;top:45%;width:100%;text-align:center;color:white;font:900 10px/.8 var(--serif)}
+.product-card h3{font:italic 700 16px var(--serif);margin:0 0 7px}
+.product-card p{font-size:9px;line-height:1.4;margin:0 0 16px;opacity:.86}
+.price{font-size:10px;font-weight:800}.plus{position:absolute;right:12px;bottom:12px;border:0;border-radius:50%;width:23px;height:23px;background:#fff;color:var(--purple);font-weight:900}
+.purple{background:#4b1c7b}.lilac{background:#9c7ac4}.dark{background:#251c35}.yellow{background:#f2c51b;color:#28163d}.red{background:#e94d55}.pale{background:#f3e9dc;color:#39264b}
+.peanut-section{background:#f8f7f5;padding-top:80px;padding-bottom:100px}
+.peanut-panel{background:#fff;border-radius:8px;display:grid;grid-template-columns:1fr 1fr 1fr;min-height:330px;align-items:center;padding:35px 5%;box-shadow:0 12px 45px #25123a0c;overflow:hidden}
+.peanut-copy h2{font-size:clamp(30px,4vw,48px)}.peanut-copy p{font:italic 18px var(--serif);color:#777}
+.peanut-copy .desc{font:11px/1.7 var(--sans);color:#8b858e;max-width:230px}
+.size-tabs{display:flex;gap:12px;margin:22px 0 14px;font-size:9px;font-weight:800;color:#817987}
+.size-tabs span:nth-child(3){background:var(--purple);color:white;padding:7px 10px;border-radius:5px;margin-top:-7px}
+.peanut-price{font:italic 18px var(--serif);color:var(--purple)}
+.peanut-cup{height:290px;display:flex;justify-content:center;align-items:center;position:relative}
+.peanut-cup .cup{transform:scale(.82) rotate(4deg)}
+.peanut-card{height:300px;background:var(--purple);border-radius:95px 95px 12px 12px;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;position:relative;overflow:hidden}
+.peanut-card:before{content:"OAK\\A BERRY";white-space:pre;position:absolute;top:30px;left:0;width:100%;text-align:center;font:900 30px/.8 var(--serif);opacity:.15}
+.peanut-card strong{font:italic 700 27px var(--serif);line-height:.95}.peanut-card small{font-size:9px;color:var(--yellow);margin-bottom:8px}
+.peanut-card button{margin-top:15px;align-self:flex-start;background:var(--yellow);border:0;border-radius:20px;padding:8px 14px;font-size:9px;font-weight:800}
+.accomp-section{background:radial-gradient(ellipse at 50% 45%,#51217e,#32105e 70%);color:white;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;min-height:500px}
+.accomp-section h2{color:#fff;max-width:350px}
+.accomp-section p{font-size:11px;line-height:1.8;color:#e4d9ee;max-width:330px}
+.ingredient-board{min-height:300px;background:#51217b;border:1px solid #ffffff22;border-radius:8px;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;padding:25px;box-shadow:0 20px 45px #17052b55}
+.ingredient{font-size:43px;filter:drop-shadow(0 8px 6px #17052b44);animation:float 4s ease-in-out infinite}
+.ingredient:nth-child(2n){animation-delay:-1.8s}
+.toppings-section{background:#f8f7f5;overflow:hidden}
+.toppings-section h2{font-size:clamp(42px,7vw,90px);text-align:center;white-space:nowrap;margin-bottom:40px}
+.topping-toolbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;color:#827b88;font-size:10px}
+.topping-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:25px}
+.topping{min-height:210px;border-radius:8px;padding:20px 15px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.topping .emoji{font-size:48px;align-self:center;filter:drop-shadow(0 7px 7px #0002)}
+.topping strong{font:italic 700 17px var(--serif);color:white}
+.topping small{font-size:9px;color:#ffffffd9}
+.topping.yellow strong,.topping.yellow small,.topping.pale strong,.topping.pale small{color:#2b1a3b}
+.footer{background:#21083e;color:#fff;padding:40px 7vw;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px}
+.footer .brand{font-size:22px}.footer a{color:var(--yellow)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+
+.green-section{background:#f0edf7;padding-top:85px;padding-bottom:90px;overflow:hidden}
+.green-layout{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:35px;min-height:340px}
+.green-copy h2{color:#3c1a70}.green-copy p{font-size:11px;line-height:1.7;color:#79717f;max-width:260px}
+.green-stage{height:330px;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#ded3ed 0,#f0edf7 68%);overflow:hidden}
+.green-stage:before{content:"";position:absolute;width:190px;height:240px;border-radius:100px 100px 12px 12px;background:#4a207e;right:18%;top:15%;opacity:.95}
+.green-stage .cup{z-index:2;transform:rotate(2deg) scale(.8)}
+.green-fruit{position:absolute;z-index:3;font-size:34px;animation:float 4s ease-in-out infinite}.gf1{top:18%;left:16%}.gf2{top:30%;right:13%;animation-delay:-1.5s}.gf3{bottom:13%;left:22%;animation-delay:-2.5s}
+@media(max-width:650px){.green-layout{grid-template-columns:1fr}.green-stage{height:270px}}
+
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(3,1fr)}.peanut-panel{grid-template-columns:1fr 1fr}.peanut-card{display:none}.hero{grid-template-columns:1fr 1fr}.hero-copy{margin-top:130px}.cup{transform:scale(.85)}}
+@media(max-width:650px){
+ .site-header{height:65px;padding:0 20px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:62px;left:12px;right:12px;background:#260b48;border:1px solid #ffffff24;border-radius:12px;padding:20px;flex-direction:column;align-items:stretch;gap:20px}.nav.open{display:flex}.nav .order{align-self:flex-start}
+ .hero{height:auto;min-height:720px;display:flex;flex-direction:column;padding:110px 24px 80px}.hero-word{top:20%;font-size:18vw}.hero-art{height:360px;width:100%;order:1}.hero-copy{order:2;margin:0 auto;text-align:center;max-width:320px}.hero-copy p{margin:0 auto}.hero-variants{justify-content:center}.cup{transform:scale(.78)}.stats{bottom:20px;left:24px;right:24px}.stats span:nth-child(2){display:none}
+ .section{padding:75px 22px}.section-heading{align-items:flex-start;flex-direction:column}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{min-height:225px}.peanut-panel{grid-template-columns:1fr;padding:25px 15px}.peanut-cup{height:240px}.accomp-section{grid-template-columns:1fr;gap:25px}.ingredient-board{min-height:250px}.toppings-section h2{white-space:normal}.topping-row{grid-template-columns:repeat(2,minmax(0,1fr))}.topping:last-child{display:none}.footer{flex-direction:column;align-items:flex-start}
+}
+
+.green-section{background:#f0eaf5;min-height:450px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;overflow:hidden}
+.green-copy{padding-left:4vw}.green-copy h2{font-size:clamp(42px,6vw,76px)}.green-copy p{font:italic 700 24px var(--serif);color:var(--purple);margin:22px 0 8px}.green-copy span{font-size:11px;color:#766b7d}
+.green-stage{height:350px;position:relative;display:flex;justify-content:center;align-items:center}
+.green-backplate{position:absolute;width:220px;height:285px;background:var(--purple);border-radius:120px 120px 10px 10px;right:18%;top:30px;transform:rotate(5deg)}
+.green-stage .cup{z-index:2;transform:rotate(4deg) scale(.85)}
+.green-fruit{position:absolute;z-index:4;font-size:32px;filter:drop-shadow(0 7px 7px #0002);animation:float 4s ease-in-out infinite}
+.gf1{top:12%;left:14%}.gf2{top:35%;right:8%}.gf3{bottom:10%;right:25%}
+.antioxidant{background:var(--purple);color:white;min-height:330px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;overflow:hidden}
+.antioxidant h2{color:white}.antioxidant .kicker{color:var(--yellow)}.antioxidant p{font-size:11px;line-height:1.7;color:#e7ddec;max-width:300px}
+.antioxidant-art{height:250px;display:flex;align-items:center;justify-content:center;position:relative}
+.antioxidant-art .cup{transform:scale(.7) rotate(5deg)}
+.antioxidant-art:before{content:"";position:absolute;inset:15px 0 auto;height:10px;background:var(--yellow);transform:rotate(-3deg)}
+.topping{min-height:235px}.topping .emoji{font-size:55px}.topping-toolbar{gap:15px;flex-wrap:wrap}
+@media(max-width:650px){.green-section,.antioxidant{grid-template-columns:1fr;gap:0}.green-copy{padding:0}.green-stage{height:300px}.green-backplate{right:20%}.antioxidant-art{height:220px}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="Oakberry início">OAKBERRY</a>
+  <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="#marca">A marca</a><a href="#cardapio">Cardápio</a><a href="#novo-copo">Novo copo</a><a href="#tamanhos">Tamanhos</a><a href="#toppings">Toppings</a><a href="#antioxidante">Antioxidante</a><a href="#delivery">Delivery</a>
+    <button class="order" onclick="document.querySelector('#cardapio').scrollIntoView({behavior:'smooth'})">Peça seu OAK ↗</button>
+  </nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-word" aria-hidden="true">OAKBERRY</div>
+  <div class="hero-art" aria-label="Copo de açaí com frutas">
+    <span class="floating-fruit f1">🫐</span><span class="floating-fruit f2">🍓</span><span class="floating-fruit f3">🥜</span>
+    <div class="cup"><div class="fruit-top">🫐🍓🫐</div><div class="cup-lid"></div><div class="cup-body"></div></div>
+  </div>
+  <div class="hero-copy">
+    <div class="eyebrow">Açaí do seu jeito</div>
+    <h1>BATIDO NA HORA,<br>SERVIDO GELADO</h1>
+    <p>Seu açaí com ingredientes selecionados e combinações que têm a sua cara.</p>
+    <div class="hero-variants"><div class="mini-cup"></div><div class="mini-cup"></div><div class="mini-cup"></div><span class="eyebrow">Escolha o seu</span></div>
+    <button class="order" onclick="document.querySelector('#cardapio').scrollIntoView({behavior:'smooth'})">Peça seu OAK ↗</button>
+  </div>
+  <div class="stats"><span><strong>100%</strong> açaí de verdade</span><span>FEITO PARA VOCÊ</span><span><strong>0</strong> complicação</span></div>
+</section>
+<div class="triangle-rule"></div>
+<section class="section menu-section" id="cardapio">
+  <div class="section-heading reveal"><div><div class="kicker">Escolha sua combinação</div><h2>Nosso cardápio</h2><div class="subline">existe um OAK para cada momento.</div></div><button class="delivery" id="delivery">Pedir delivery ↗</button></div>
+  <div class="filters reveal" role="group" aria-label="Filtrar produtos">
+    <button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="classicos">Clássicos</button><button class="filter" data-filter="especiais">Especiais</button>
+  </div>
+  <div class="product-grid reveal">
+    <article class="product-card purple" data-kind="classicos"><div class="product-cup"></div><h3>Clássico Morango</h3><p>Açaí com morangos frescos.</p><span class="price">Consulte opções</span><button class="plus" aria-label="Selecionar Clássico Morango">+</button></article>
+    <article class="product-card lilac" data-kind="classicos"><div class="product-cup"></div><h3>Green Power</h3><p>Uma combinação verde e refrescante.</p><span class="price">Consulte opções</span><button class="plus" aria-label="Selecionar Green Power">+</button></article>
+    <article class="product-card dark" data-kind="classicos"><div class="product-cup"></div><h3>Berry Blast</h3><p>Açaí com frutas vermelhas.</p><span class="price">Consulte opções</span><button class="plus" aria-label="Selecionar Berry Blast">+</button></article>
+    <article class="product-card yellow" data-kind="especiais"><div class="product-cup"></div><h3>Peanut Power</h3><p>A combinação com amendoim.</p><span class="price">Consulte opções</span><button class="plus" aria-label="Selecionar Peanut Power">+</button></article>
+    <article class="product-card red" data-kind="especiais"><div class="product-cup"></div><h3>Tropical</h3><p>Frutas tropicais e açaí.</p><span class="price">Consulte opções</span><button class="plus" aria-label="Selecionar Tropical">+</button></article>
+    <article class="product-card pale" data-kind="especiais"><div class="product-cup"></div><h3>Pink Berry</h3><p>Uma mistura de frutas e açaí.</p><span class="price">Consulte opções</span><button class="plus" aria-label="Selecionar Pink Berry">+</button></article>
+  </div>
+</section>
+<div class="triangle-rule"></div>
+<section class="section peanut-section" id="tamanhos">
+  <div class="peanut-panel reveal">
+    <div class="peanut-copy"><div class="kicker">O favorito da casa</div><h2>Peanut<br>Power</h2><p>o queridinho</p><div class="desc">O queridinho. Uma combinação especial OAKBERRY.</div><div class="size-tabs"><span>PEANUT</span><span>POWER</span></div></div>
+    <div class="peanut-cup"><div class="cup"><div class="fruit-top">🍓🫐</div><div class="cup-lid"></div><div class="cup-body"></div></div></div>
+    <div class="peanut-card"><small>OAKBERRY</small><strong>Peanut<br>Power</strong><button>Adicionar +</button></div>
+  </div>
+</section>
+
+<div class="triangle-rule"></div>
+<section class="section green-section" id="novo-copo">
+  <div class="green-layout reveal">
+    <div class="green-copy"><div class="kicker">Novo copo</div><h2>Novo copo</h2><div class="subline">Green Power</div><p>Uma novidade OAKBERRY apresentada com frutas e ingredientes frescos.</p></div>
+    <div class="green-stage"><span class="green-fruit gf1">🍌</span><span class="green-fruit gf2">🫐</span><span class="green-fruit gf3">🍋</span><div class="cup"><div class="fruit-top">🫐🍌</div><div class="cup-lid"></div><div class="cup-body"></div></div></div>
+  </div>
+</section>
+<div class="triangle-rule"></div>
+<section class="section green-section" id="green-power">
+  <div class="green-copy reveal">
+    <div class="kicker">Novidade</div><h2>Novo copo</h2><div class="subline">do balcão</div>
+    <p>Green Power</p>
+    <span>Uma nova combinação para descobrir.</span>
+  </div>
+  <div class="green-stage reveal">
+    <span class="green-fruit gf1">🍌</span><span class="green-fruit gf2">🫐</span><span class="green-fruit gf3">🍌</span>
+    <div class="green-backplate"></div>
+    <div class="cup"><div class="fruit-top">🫐🍌</div><div class="cup-lid"></div><div class="cup-body"></div></div>
+  </div>
+</section>
+<div class="triangle-rule"></div>
+<section class="section accomp-section" id="marca">
+  <div class="reveal"><div class="kicker" style="color:var(--yellow)">Do seu jeito</div><h2>Pra<br>acompanhar</h2><p>Escolha os ingredientes que deixam seu OAK ainda mais especial. Misture, combine e descubra seu favorito.</p></div>
+  <div class="ingredient-board reveal" aria-label="Ingredientes"><span class="ingredient">🍌</span><span class="ingredient">🫐</span><span class="ingredient">🥜</span><span class="ingredient">🍓</span><span class="ingredient">🍯</span><span class="ingredient">🥥</span></div>
+</section>
+<div class="triangle-rule"></div>
+<section class="section toppings-section" id="toppings">
+  <div class="kicker" style="text-align:center">Finalize do seu jeito</div><h2>Toppings</h2>
+  <div class="topping-toolbar"><span>Frutas frescas</span><span>Crocantes</span><span>Combos da casa</span><span>01 — 05</span></div>
+  <div class="topping-row reveal">
+    <article class="topping yellow"><span class="emoji">🍌</span><strong>Banana</strong><small>Fruta fresca</small></article>
+    <article class="topping purple"><span class="emoji">🫐</span><strong>Mirtilo</strong><small>Frutas frescas</small></article>
+    <article class="topping red"><span class="emoji">🍓</span><strong>Morango</strong><small>Frutas frescas</small></article>
+    <article class="topping dark"><span class="emoji">🥜</span><strong>Amêndoa fatiada</strong><small>Crocante</small></article>
+    <article class="topping pale"><span class="emoji">🥥</span><strong>Amêndoa inteira</strong><small>Combina com tudo</small></article>
+  </div>
+</section>
+<div class="triangle-rule"></div>
+<section class="section antioxidant" id="antioxidante">
+  <div class="reveal"><div class="kicker">Açaí de verdade</div><h2>Antioxidante</h2><p>Uma combinação que celebra o sabor do açaí e dos ingredientes que acompanham cada copo.</p></div>
+  <div class="antioxidant-art reveal"><div class="cup"><div class="fruit-top">🍓🫐</div><div class="cup-lid"></div><div class="cup-body"></div></div></div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="#inicio">OAKBERRY</a><span>Açaí do seu jeito.</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+<script>
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.product-card').forEach(card=>card.hidden=f!=='all'&&card.dataset.kind!==f)}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.plus').forEach(btn=>btn.addEventListener('click',()=>{const name=btn.closest('.product-card').querySelector('h3').textContent;btn.textContent='✓';btn.setAttribute('aria-label',name+' selecionado');setTimeout(()=>btn.textContent='+',1200)}));
+document.querySelectorAll('.peanut-card button').forEach(btn=>btn.addEventListener('click',()=>{btn.textContent='Selecionado ✓';setTimeout(()=>btn.textContent='Adicionar +',1300)}));
+</script>
+</body>
 </html>
